@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dev ❤️ Reyna</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+color:white;
+overflow:hidden;
+background:black;
+}
+
+/* BACKGROUND */
+.slideshow{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-2;
+}
+
+.slideshow img{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:0;
+animation:slide 18s infinite;
+}
+
+.slideshow img:nth-child(1){animation-delay:0s;}
+.slideshow img:nth-child(2){animation-delay:6s;}
+.slideshow img:nth-child(3){animation-delay:12s;}
+
+@keyframes slide{
+0%{opacity:0;}
+10%{opacity:1;}
+30%{opacity:1;}
+40%{opacity:0;}
+100%{opacity:0;}
+}
+
+/* CENTER */
+.center{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+width:90%;
+}
+
+/* BUTTON */
+button{
+padding:15px 30px;
+font-size:20px;
+margin:10px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+background:#ff4081;
+color:white;
+}
+
+/* ESCAPE BUTTON */
+#noBtn{
+background:grey;
+position:relative;
+}
+
+/* HEART FLOAT */
+.heart{
+position:fixed;
+font-size:22px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+/* GAME HEART */
+.gameHeart{
+position:absolute;
+font-size:30px;
+cursor:pointer;
+}
+
+/* RING */
+#ring{
+font-size:80px;
+animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+from{transform:scale(1);}
+to{transform:scale(1.2);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+<source src="jhol.mp3" type="audio/mp3">
+</audio>
+
+<!-- BACKGROUND -->
+<div class="slideshow">
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+</div>
+
+<!-- INTRO -->
+<div class="center" id="intro">
+<h1>Dev ❤️ Reyna</h1>
+<p>Tap to Begin Our Story</p>
+</div>
+
+<!-- QUESTION -->
+<div class="center" id="question" style="display:none">
+<h1>Reyna… Will You Be My Valentine? ❤️</h1>
+
+<button onclick="yesClicked()">YES</button>
+
+<button id="noBtn"
+onmouseover="moveNo()"
+ontouchstart="moveNo()">NO</button>
+</div>
+
+<!-- GAME -->
+<div class="center" id="game" style="display:none">
+<h2>Catch 5 Hearts To Unlock Love Letter ❤️</h2>
+<h3 id="score">0 / 5</h3>
+</div>
+
+<!-- LETTER -->
+<div class="center" id="letter" style="display:none">
+<h1>You Unlocked My Heart ❤️</h1>
+<p id="typeText"></p>
+<button onclick="showProposal()">Continue</button>
+</div>
+
+<!-- PROPOSAL -->
+<div class="center" id="proposal" style="display:none">
+<div id="ring">💍</div>
+<h1>Will You Stay With Me Forever Reyna?</h1>
+<button onclick="finalScreen()">YES FOREVER ❤️</button>
+</div>
+
+<!-- FINAL -->
+<div class="center" id="final" style="display:none">
+<h1>Forever With You ❤️</h1>
+<h2>You Are My Home</h2>
+</div>
+
+<script>
+
+/* START */
+document.getElementById("intro").onclick = function(){
+this.style.display="none";
+document.getElementById("question").style.display="block";
+document.getElementById("music").play();
+}
+
+/* ESCAPE NO */
+function moveNo(){
+let btn=document.getElementById("noBtn");
+btn.style.position="absolute";
+btn.style.top=Math.random()*80+"%";
+btn.style.left=Math.random()*80+"%";
+}
+
+/* YES */
+function yesClicked(){
+document.getElementById("question").style.display="none";
+document.getElementById("game").style.display="block";
+spawnHeart();
+startHearts();
+}
+
+/* FLOATING HEARTS */
+function startHearts(){
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},400);
+}
+
+/* GAME */
+let score=0;
+
+function spawnHeart(){
+
+let heart=document.createElement("div");
+heart.classList.add("gameHeart");
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*80+"vw";
+heart.style.top=Math.random()*70+"vh";
+
+heart.onclick=function(){
+score++;
+document.getElementById("score").innerHTML=score+" / 5";
+heart.remove();
+
+if(score>=5){
+document.getElementById("game").style.display="none";
+document.getElementById("letter").style.display="block";
+typeWriter();
+}else{
+spawnHeart();
+}
+}
+
+document.body.appendChild(heart);
+}
+
+/* TYPEWRITER */
+let text = `From the moment you came into my life,
+everything became beautiful.
+
+You are my happiness,
+my comfort,
+my peace.
+
+Every day with you feels like a blessing.
+
+I promise to love you,
+respect you,
+stand beside you,
+and never let go.
+
+I love you babygirl ❤️`;
+
+let i=0;
+
+function typeWriter(){
+if(i<text.length){
+document.getElementById("typeText").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeWriter,40);
+}
+}
+
+/* PROPOSAL */
+function showProposal(){
+document.getElementById("letter").style.display="none";
+document.getElementById("proposal").style.display="block";
+}
+
+/* FINAL */
+function finalScreen(){
+document.getElementById("proposal").style.display="none";
+document.getElementById("final").style.display="block";
+}
+
+</script>
+
+</body>
+</html>
